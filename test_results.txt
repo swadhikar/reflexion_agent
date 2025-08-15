@@ -1,0 +1,60 @@
+C:\Users\swadh\anaconda3\python.exe C:\Users\swadh\Desktop\interview\main.py
+C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
+  warnings.warn(
+Got feedback: Accuracy Score: The output does not meet the accuracy criteria as it fails to provide the required information in the correct format. Line 1 should contain only the door no. and floor, but it only mentions '2nd Block' which is not in the correct format. Line 2 should contain only apartment/flat names, but 'TCE Men's hostel' is not in the correct format. The street field is empty when it should contain the street name. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
+Iteration 1:
+Address:
+{
+    "address": {
+        "line_1": "2nd Block",
+        "line_2": "TCE Men's hostel",
+        "street": "",
+        "city": "Madurai",
+        "pincode": "601015"
+    }
+}
+Score: 3.0
+C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
+  warnings.warn(
+Got feedback: Accuracy Score: The output partially meets the accuracy criteria. Line 1 contains '2nd Block' which is not in the correct format as it should only have the door no. and floor. Line 2 contains 'TCE Men's hostel' which is not in the correct format as it should only have apartment/flat names. The street field contains 'Thiruparankundram' which is correct. However, the street name should include 'Temple Garden 2nd Street, Medavakkam' which is missing. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
+Iteration 2:
+Address:
+{
+    "address": {
+        "line_1": "2nd Block",
+        "line_2": "TCE Men's hostel",
+        "street": "Thiruparankundram",
+        "city": "Madurai",
+        "pincode": "601015"
+    }
+}
+Score: 3.5
+C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
+  warnings.warn(
+Got feedback: Accuracy Score: The output partially meets the accuracy criteria. Line 1 contains '2nd Block' which is not in the correct format as it should only have the door no. and floor. Line 2 contains 'TCE Men's hostel' which is not in the correct format as it should only have apartment/flat names. The street field is empty when it should contain the street name 'Temple Garden 2nd Street, Medavakkam'. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
+Iteration 3:
+Address:
+{
+    "address": {
+        "line_1": "2nd Block",
+        "line_2": "TCE Men's hostel",
+        "street": "Thiruparankundram",
+        "city": "Madurai",
+        "pincode": "601015"
+    }
+}
+Score: 3.5
+Maximum iterations achieved. Exiting...
+Final Address:
+{
+    "address": {
+        "line_1": "2nd Block",
+        "line_2": "TCE Men's hostel",
+        "street": "Thiruparankundram",
+        "city": "Madurai",
+        "pincode": "601015"
+    }
+}
+Score: 3.5
+
+Process finished with exit code 0
