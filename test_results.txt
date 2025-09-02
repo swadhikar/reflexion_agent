@@ -92,3 +92,66 @@ def detect_errors(input_file):
     return error_text
 
 
+error log
+========================
+[2025-09-02T03:18:09.362Z] Traceback (most recent call last):
+[2025-09-02T03:18:09.362Z]   File "/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/lib/bb/fetch2/__init__.py", line 1212, in srcrev_internal_helper(ud=<bb.fetch2.FetchData object at 0x7ff496d4aeb0>, d=<bb.data_smart.DataSmart object at 0x7ff496c7fdf0>, name='netmonitor'):
+[2025-09-02T03:18:09.362Z]          if srcrev == "AUTOINC":
+[2025-09-02T03:18:09.362Z]     >        srcrev = ud.method.latest_revision(ud, d, name)
+[2025-09-02T03:18:09.362Z]      
+[2025-09-02T03:18:09.362Z]   File "/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/lib/bb/fetch2/__init__.py", line 1624, in Git.latest_revision(ud=<bb.fetch2.FetchData object at 0x7ff496d4aeb0>, d=<bb.data_smart.DataSmart object at 0x7ff496c7fdf0>, name='netmonitor'):
+[2025-09-02T03:18:09.362Z]              except KeyError:
+[2025-09-02T03:18:09.362Z]     >            revs[key] = rev = self._latest_revision(ud, d, name)
+[2025-09-02T03:18:09.362Z]                  return rev
+[2025-09-02T03:18:09.362Z]   File "/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/lib/bb/fetch2/git.py", line 746, in Git._latest_revision(ud=<bb.fetch2.FetchData object at 0x7ff496d4aeb0>, d=<bb.data_smart.DataSmart object at 0x7ff496c7fdf0>, name='netmonitor'):
+[2025-09-02T03:18:09.362Z]      
+[2025-09-02T03:18:09.362Z]     >        output = self._lsremote(ud, d, "")
+[2025-09-02T03:18:09.362Z]              # Tags of the form ^{} may not work, need to fallback to other form
+[2025-09-02T03:18:09.363Z]   File "/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/lib/bb/fetch2/git.py", line 729, in Git._lsremote(ud=<bb.fetch2.FetchData object at 0x7ff496d4aeb0>, d=<bb.data_smart.DataSmart object at 0x7ff496c7fdf0>, search=''):
+[2025-09-02T03:18:09.363Z]                      bb.fetch2.check_network_access(d, cmd, repourl)
+[2025-09-02T03:18:09.363Z]     >            output = runfetchcmd(cmd, d, True)
+[2025-09-02T03:18:09.363Z]                  if not output:
+[2025-09-02T03:18:09.363Z]   File "/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/lib/bb/fetch2/__init__.py", line 929, in runfetchcmd(cmd='export PSEUDO_DISABLED=1; export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"; export PATH="/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/scripts:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/bin/aarch64-rdk-linux:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot/usr/bin/crossscripts:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/sbin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/sbin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/hosttools"; export HOME="/home/ubuntu"; git -c core.fsyncobjectfiles=0 -c gc.autoDetach=false ls-remote ssh://gerrit.teamccp.com:29418/rdk/components/generic/netmonitor/generic ', d=<bb.data_smart.DataSmart object at 0x7ff496d4abb0>, quiet=True, cleanup=[], log=None, workdir=None):
+[2025-09-02T03:18:09.363Z]      
+[2025-09-02T03:18:09.363Z]     >        raise FetchError(error_message)
+[2025-09-02T03:18:09.363Z]      
+[2025-09-02T03:18:09.364Z] bb.data_smart.ExpansionError: Failure expanding variable SRCPV, expression was ${@bb.fetch2.get_srcrev(d)} which triggered exception FetchError: Fetcher failure: Fetch command export PSEUDO_DISABLED=1; export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"; export PATH="/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/scripts:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/bin/aarch64-rdk-linux:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot/usr/bin/crossscripts:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/sbin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/usr/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/sbin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/nlmonitor/fetcheravoidrecurse-fetcheravoidrecurse/recipe-sysroot-native/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/openembedded-core/bitbake/bin:/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/hosttools"; export HOME="/home/ubuntu"; git -c core.fsyncobjectfiles=0 -c gc.autoDetach=false ls-remote ssh://gerrit.teamccp.com:29418/rdk/components/generic/netmonitor/generic  failed with exit code 128, output:
+[2025-09-02T03:18:09.364Z] kex_exchange_identification: read: Connection reset by peer
+[2025-09-02T03:18:09.364Z] fatal: Could not read from remote repository.
+[2025-09-02T03:18:09.364Z] 
+[2025-09-02T03:18:09.364Z] Please make sure you have the correct access rights
+[2025-09-02T03:18:09.364Z] and the repository exists.
+[2025-09-02T03:18:09.364Z] 
+[2025-09-02T03:18:09.364Z] The variable dependency chain for the failure is: SRCPV -> PV -> BP -> FILESPATH
+[2025-09-02T03:18:09.364Z] 
+[2025-09-02T03:18:09.364Z] ERROR: Parsing halted due to errors, see error messages above
+[2025-09-02T03:18:31.186Z] WARNING: /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-openembedded/meta-networking/recipes-protocols/net-snmp-5.8/net-snmp_5.8.bb: Error during finalise of /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-openembedded/meta-networking/recipes-protocols/net-snmp-5.8/net-snmp_5.8.bb
+[2025-09-02T03:18:31.187Z] WARNING: /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-comcast-voice-sdk/recipes-xraudio/sensory/xraudio-kwd-sensory-v6.bb: Error during finalise of /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-comcast-voice-sdk/recipes-xraudio/sensory/xraudio-kwd-sensory-v6.bb
+[2025-09-02T03:18:31.187Z] WARNING: /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-comcast/recipes-common/accessmanager/accessmanager.bb: Error during finalise of /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-comcast/recipes-common/accessmanager/accessmanager.bb
+[2025-09-02T03:18:31.187Z] WARNING: /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-restricted/recipes-extended/mediaframework/rmfhalheaders_git.bb: Recipe rmfhalheaders sets S variable with trailing slash '/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/rmfhalheaders/1.99+git${SRCPV}-r0/git/soc_qamsource/hal/hal_include/', remove it
+[2025-09-02T03:18:31.187Z] WARNING: /mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/meta-rdk-video/recipes-extended/rdkmediaplayer/rdkmediaplayer.bb: Recipe rdkmediaplayer sets S variable with trailing slash '/mnt/jenkins/workspace/APACHE-4K-Yocto-Pipeline/build-apache-4k/tmp/work/armv8a-rdk-linux/rdkmediaplayer/1.0-r0/git/', remove it
+[2025-09-02T03:18:49.551Z] 
+[2025-09-02T03:18:49.551Z] Summary: There were 39 WARNING messages.
+[2025-09-02T03:18:49.551Z] Summary: There were 2 ERROR messages, returning a non-zero exit code.
+[2025-09-02T03:18:49.551Z] mv: cannot stat 'versions.txt': No such file or directory
+[Pipeline] }
+[Pipeline] // withVault
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Display cleanup Time)
+Stage "Display cleanup Time" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+
+========================
+Finished: FAILURE
+
