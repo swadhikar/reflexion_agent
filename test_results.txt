@@ -1,60 +1,94 @@
-C:\Users\swadh\anaconda3\python.exe C:\Users\swadh\Desktop\interview\main.py
-C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
-  warnings.warn(
-Got feedback: Accuracy Score: The output does not meet the accuracy criteria as it fails to provide the required information in the correct format. Line 1 should contain only the door no. and floor, but it only mentions '2nd Block' which is not in the correct format. Line 2 should contain only apartment/flat names, but 'TCE Men's hostel' is not in the correct format. The street field is empty when it should contain the street name. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
-Iteration 1:
-Address:
-{
-    "address": {
-        "line_1": "2nd Block",
-        "line_2": "TCE Men's hostel",
-        "street": "",
-        "city": "Madurai",
-        "pincode": "601015"
-    }
-}
-Score: 3.0
-C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
-  warnings.warn(
-Got feedback: Accuracy Score: The output partially meets the accuracy criteria. Line 1 contains '2nd Block' which is not in the correct format as it should only have the door no. and floor. Line 2 contains 'TCE Men's hostel' which is not in the correct format as it should only have apartment/flat names. The street field contains 'Thiruparankundram' which is correct. However, the street name should include 'Temple Garden 2nd Street, Medavakkam' which is missing. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
-Iteration 2:
-Address:
-{
-    "address": {
-        "line_1": "2nd Block",
-        "line_2": "TCE Men's hostel",
-        "street": "Thiruparankundram",
-        "city": "Madurai",
-        "pincode": "601015"
-    }
-}
-Score: 3.5
-C:\Users\swadh\anaconda3\Lib\site-packages\langchain_openai\chat_models\base.py:1637: UserWarning: Cannot use method='json_schema' with model gpt-3.5-turbo since it doesn't support OpenAI's Structured Output API. You can see supported models here: https://platform.openai.com/docs/guides/structured-outputs#supported-models. To fix this warning, set `method='function_calling'. Overriding to method='function_calling'.
-  warnings.warn(
-Got feedback: Accuracy Score: The output partially meets the accuracy criteria. Line 1 contains '2nd Block' which is not in the correct format as it should only have the door no. and floor. Line 2 contains 'TCE Men's hostel' which is not in the correct format as it should only have apartment/flat names. The street field is empty when it should contain the street name 'Temple Garden 2nd Street, Medavakkam'. Relevance Score: The output partially addresses the prompt by providing some address-related information, but it does not meet all the required criteria. Clarity Score: The output is somewhat clear in terms of the information provided, but it lacks clarity due to missing essential details. Conciseness Score: The output is concise and does not contain unnecessary information or repetition.
-Iteration 3:
-Address:
-{
-    "address": {
-        "line_1": "2nd Block",
-        "line_2": "TCE Men's hostel",
-        "street": "Thiruparankundram",
-        "city": "Madurai",
-        "pincode": "601015"
-    }
-}
-Score: 3.5
-Maximum iterations achieved. Exiting...
-Final Address:
-{
-    "address": {
-        "line_1": "2nd Block",
-        "line_2": "TCE Men's hostel",
-        "street": "Thiruparankundram",
-        "city": "Madurai",
-        "pincode": "601015"
-    }
-}
-Score: 3.5
+llm_parser
 
-Process finished with exit code 0
+from langchain_ollama import OllamaLLM
+from typing_extensions import TypedDict
+from error_detector import detect_errors
+
+
+model = OllamaLLM(model="llama2:7b", temparature=0)
+
+"""
+    (Edges)
+
+    Start
+      |
+      |
+Error Detector --> Aborted ---- Retry
+      |                          |
+      |                         END
+      |                          | 
+   Failure --- LLM solution ------
+"""
+
+
+# Define State
+class State(TypedDict):
+    input_log: str
+    error_text: str
+    root_cause: str
+
+
+# Nodes
+# Error collector | Error type  | Retry  |  Solution Provider
+def error_collector(state: State) -> State:
+    if 'input_log' not in state:
+        raise Exception('Please supply input_log to proceed')
+    state['error_text'] = detect_errors(state['input_log'])
+    return state
+
+
+def classify_error(state: State) -> State:
+    prompt = """
+    You are a Jenkins log analysis assistant.
+    Based on the following log snippet, find the root cause of the error:
+    root_cause must summarize the main reason for the error and a possible workaround to the issue.
+
+    Log:
+    {log_text}
+    """
+    print(f'{state["error_text"] = }')
+    print("Model is analysing the error logs...")
+    result = model.invoke(prompt.format(log_text=state["error_text"]))
+    print(f"Result: {result}")
+    state["root_cause"] = result
+    return state
+
+
+initial_state = error_collector({'input_log': 'consoleText.txt'})
+classify_error(initial_state)
+
+
+
+
+error_detector
+
+error_log = "./consoleText.txt"
+delimiter = "Stage: Post Build Step (Packaging)"
+ignore_error = "ERROR: script returned exit code 1"
+
+
+def get_n_lines_from_file(fh, n_lines=100):
+    error_lines = ""
+    for index, _line in enumerate(fh):
+        if delimiter in _line:
+            print(f"Found post build step in the logs. Exiting ...")
+            break
+        if index < n_lines:
+            error_lines += _line
+    return error_lines
+
+
+def detect_errors(input_file):
+    error_text = ""
+
+    with open(input_file, 'r') as fh:
+        print(f'Parsing log "{input_file}" ...')
+        for line in fh:
+            if 'error:' in line.lower():
+                print(f"Detected error in the logs. Capturing lines proceeding ...")
+                error_logs = get_n_lines_from_file(fh, n_lines=100)
+                error_text += error_logs + '\n'
+
+    return error_text
+
+
